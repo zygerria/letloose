@@ -1,0 +1,10 @@
+# Ubuntu 23.10 and newer only let programs with a profile use user namespaces.
+# Once, after "sudo make install":
+#   sudo cp letloose.apparmor /etc/apparmor.d/letloose
+#   sudo apparmor_parser -r /etc/apparmor.d/letloose
+abi <abi/4.0>,
+include <tunables/global>
+
+profile letloose /usr{,/local}/bin/letloose flags=(unconfined) {
+  userns,
+}
